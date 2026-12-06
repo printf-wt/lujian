@@ -1,0 +1,5 @@
+{
+  "房东": {"name": "房东", "email": "fangdong@example.test"},
+  "辅导员": {"name": "辅导员", "email": "fudaoyuan@example.test"},
+  "室友": {"name": "室友", "email": "shiyou@example.test"}
+}

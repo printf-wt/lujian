@@ -1,0 +1,9 @@
+.venv/
+.state/
+.env
+__pycache__/
+*.pyc
+
+# 本地产物
+*.log
+~$*
