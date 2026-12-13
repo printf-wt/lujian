@@ -1,0 +1,24 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+body{width:1100px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid #d1d5db;padding:9px 10px;text-align:center}
+th{background:#0f2a4a;color:#fff}
+td.y{background:#fdeef0;color:#b4233a;font-weight:bold}
+td.n{color:#16a34a}
+td.l,th.l{text-align:left}
+</style></head><body>
+<h1>完整性检查与七种定向补全</h1>
+<div class="sub">三个关键字段按位编码：我方动作 = 1，对方动作 = 2，伤亡情况 = 4。只追问缺少的字段，补全后回到分析流程</div>
+<table>
+<tr><th>编码</th><th>我方车辆动作</th><th>对方车辆动作</th><th>人员伤亡</th><th>去向</th><th class="l">示例输入</th></tr>
+<tr><td>0</td><td class="n">✓</td><td class="n">✓</td><td class="n">✓</td><td>直接分析</td><td class="l">对方从路边车位起步并入车道，刮到我车右后门，没人受伤</td></tr>
+<tr><td>1</td><td class="y">缺</td><td class="n">✓</td><td class="n">✓</td><td>⑤-1</td><td class="l">对方倒车撞到我的车，没人受伤</td></tr>
+<tr><td>2</td><td class="n">✓</td><td class="y">缺</td><td class="n">✓</td><td>⑤-2</td><td class="l">我正常直行被撞了，大家都没事</td></tr>
+<tr><td>3</td><td class="y">缺</td><td class="y">缺</td><td class="n">✓</td><td>⑤-3</td><td class="l">在路口被一辆车撞了，没人受伤</td></tr>
+<tr><td>4</td><td class="n">✓</td><td class="n">✓</td><td class="y">缺</td><td>⑤-4</td><td class="l">我左转，对方直行，两车撞了</td></tr>
+<tr><td>5</td><td class="y">缺</td><td class="n">✓</td><td class="y">缺</td><td>⑤-5</td><td class="l">对方变道撞了我，我怎么处理</td></tr>
+<tr><td>6</td><td class="n">✓</td><td class="y">缺</td><td class="y">缺</td><td>⑤-6</td><td class="l">我直行时和一辆车撞了</td></tr>
+<tr><td>7</td><td class="y">缺</td><td class="y">缺</td><td class="y">缺</td><td>⑤-7</td><td class="l">刚才两辆车碰上了，接下来该怎么办</td></tr>
+</table>
+</body></html>

@@ -1,9 +1,7 @@
-.venv/
-.state/
-.env
 __pycache__/
 *.pyc
-
-# 本地产物
-*.log
-~$*
+视频素材/raw/
+视频素材/clips/
+视频素材/segments/
+视频素材/check/
+*.zip

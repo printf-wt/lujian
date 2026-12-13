@@ -1,0 +1,27 @@
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css">
+<style>
+.flow{display:grid;grid-template-columns:1fr 50px 1fr 50px 1fr;align-items:stretch}
+.flow .arrow{font-size:30px;display:flex;align-items:center;justify-content:center}
+.card{border:2px solid #cbd5e1;border-radius:12px;padding:14px;font-size:14px;line-height:1.65}
+.card h3{font-size:16px;margin-bottom:8px;color:#0f2a4a}
+.ok{color:#15803d;font-weight:bold}.bad{color:#b4233a;font-weight:bold}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:13px}
+</style></head><body>
+<h1>条款核对原理</h1>
+<div class="sub">大模型负责“引用”，代码负责“核实”：引用的条款必须真实出现在本次检索到的法规原文中</div>
+<div class="flow">
+ <div class="card" style="border-color:#2f9a57"><h3>⑨ 本次检索到的原文</h3>
+ <code>实施条例 第四十四条</code><br>……在道路同方向划有2条以上机动车道的，变更车道的机动车不得影响相关车道内行驶的机动车的正常行驶。<br><br>
+ <code>实施条例 第五十七条</code><br>……向左转弯、向左变更车道……应当提前开启左转向灯</div>
+ <div class="arrow">▶</div>
+ <div class="card" style="border-color:#3b6fd8"><h3>⑩ 大模型给出的引用</h3>
+ 1. 实施条例 第四十四条<br>2. 实施条例 第五十七条<br>3. 道路交通安全法 第四十四条<br><br><span style="color:#6b7280">第 3 条是模型凭记忆写出的，本次检索结果中没有这一条</span></div>
+ <div class="arrow">▶</div>
+ <div class="card" style="border-color:#d98b1c"><h3>⑪ 代码核对结果</h3>
+ 1. 实施条例 第四十四条　<span class="ok">✓ 已核实</span><br>2. 实施条例 第五十七条　<span class="ok">✓ 已核实</span><br>3. 道交法 第四十四条　<span class="bad">✗ 未核实</span><br><br>
+ 输出 <code>引用 3 条，核实 2 条</code><br>未核实的条款移到末尾，标注“仅供参考”，不作为结论依据</div>
+</div>
+<div style="margin-top:18px;font-size:14px;color:#475569;line-height:1.7">
+核对规则：按“法规名称 + 条号”区分同号条款（道交法第四十四条 ≠ 实施条例第四十四条）；检索结果不带标题时，用引用中的原文摘录与检索文本比对。核对由代码完成，不额外调用大模型。
+</div>
+</body></html>

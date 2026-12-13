@@ -1,0 +1,17 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Microsoft YaHei","微软雅黑",sans-serif;background:#fff;color:#1f2937;padding:28px;width:1200px}
+h1{font-size:26px;margin-bottom:6px;color:#0f2a4a}
+.sub{font-size:15px;color:#6b7280;margin-bottom:22px}
+.node{border-radius:10px;padding:10px 14px;font-size:15px;line-height:1.45;text-align:center;border:2px solid}
+.llm{background:#eef4ff;border-color:#3b6fd8}
+.code{background:#fff7e8;border-color:#d98b1c}
+.kb{background:#eaf8ef;border-color:#2f9a57}
+.cond{background:#f6effe;border-color:#8a52d1}
+.form{background:#fdeef0;border-color:#d4475c}
+.io{background:#f1f3f6;border-color:#6b7280}
+.tag{display:block;font-size:12px;color:#6b7280;margin-bottom:2px}
+b{color:#0f2a4a}
+.arrow{color:#94a3b8;font-size:22px;text-align:center;line-height:1.2}
+.legend{display:flex;gap:16px;font-size:13px;margin-top:18px;color:#4b5563;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:16px;height:12px;border-radius:3px;border:2px solid;display:inline-block}

@@ -1,0 +1,36 @@
+<html><head><meta charset="utf-8"><style>body{margin:0;background:#fff}</style></head><body>
+<svg width="900" height="600" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei">
+  <rect width="900" height="600" fill="#7a8a6a"/>
+  <!-- 同向三车道道路（俯视） -->
+  <rect x="0" y="150" width="900" height="300" fill="#4a4d52"/>
+  <line x1="0" y1="152" x2="900" y2="152" stroke="#fff" stroke-width="4"/>
+  <line x1="0" y1="448" x2="900" y2="448" stroke="#fff" stroke-width="4"/>
+  <!-- 车道分界：上方为实线，下方为虚线 -->
+  <line x1="0" y1="250" x2="900" y2="250" stroke="#fff" stroke-width="5"/>
+  <line x1="0" y1="350" x2="900" y2="350" stroke="#fff" stroke-width="5" stroke-dasharray="40 30"/>
+  <!-- 行驶方向箭头 -->
+  <g fill="#fff" opacity="0.8" transform="translate(250,0) scale(-1,1) translate(-250,0)">
+    <polygon points="80,200 130,190 130,195 170,195 170,205 130,205 130,210"/>
+    <polygon points="80,300 130,290 130,295 170,295 170,305 130,305 130,310"/>
+    <polygon points="80,400 130,390 130,395 170,395 170,405 130,405 130,410"/>
+  </g>
+  <!-- 白色轿车：在中间车道直行 -->
+  <g transform="translate(470,268)">
+    <rect width="170" height="66" rx="14" fill="#f2f2f2" stroke="#333" stroke-width="2"/>
+    <rect x="40" y="8" width="70" height="50" rx="6" fill="#9fb6cf"/>
+    <text x="85" y="40" text-anchor="middle" font-size="14" fill="#222">白车</text>
+  </g>
+  <!-- 红色轿车：从下方车道斜向切入中间车道，车头撞到白车右前部 -->
+  <g transform="translate(560,345) rotate(-28)">
+    <rect width="170" height="66" rx="14" fill="#c0392b" stroke="#333" stroke-width="2"/>
+    <rect x="40" y="8" width="70" height="50" rx="6" fill="#e6a8a0"/>
+    <text x="85" y="40" text-anchor="middle" font-size="14" fill="#fff">红车</text>
+  </g>
+  <!-- 碰撞点 -->
+  <circle cx="628" cy="330" r="16" fill="none" stroke="#ffd400" stroke-width="5"/>
+  <!-- 散落物 -->
+  <g fill="#ddd"><circle cx="660" cy="320" r="3"/><circle cx="672" cy="312" r="2"/><circle cx="650" cy="340" r="3"/></g>
+  <text x="20" y="40" font-size="22" fill="#fff">行车记录仪截图（俯视示意）  时间 14:32  天气 晴</text>
+  <text x="20" y="75" font-size="18" fill="#fff">拍摄方：白车　　箭头为行驶方向（向右）</text>
+</svg>
+</body></html>
